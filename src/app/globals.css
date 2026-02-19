@@ -1,0 +1,520 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100% / 0.6;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100% / 1;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 211 79% 51%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 123 40% 46%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 96.1% / 0.7;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 359 100% 57%;
+    --destructive-foreground: 0 0% 98%;
+
+    --warning: 48 96% 50%;
+    --warning-foreground: 30 96% 10%;
+
+    --border: 0 0% 89.8% / 0.5;
+    --input: 0 0% 89.8% / 1;
+    --ring: 211 79% 51%;
+
+    --radius: 0.8rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 28% 17% / 0.4;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 224 71% 4% / 1;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 211 79% 51%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 123 40% 46%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 223 47% 11% / 0.5;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 359 82% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --warning: 48 96% 50%;
+    --warning-foreground: 30 96% 10%;
+
+    --border: 215 28% 17% / 0.6;
+    --input: 215 28% 17% / 1;
+    --ring: 211 79% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .transform-style-preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
+
+@layer components {
+  .glassy-background {
+    @apply bg-gradient-to-br from-indigo-50 via-white to-cyan-50 dark:from-gray-900 dark:via-gray-900 dark:to-slate-900;
+  }
+
+  .glassy-content {
+    background-image:
+      radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 52% 99%, hsla(355, 98%, 76%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 10% 29%, hsla(256, 96%, 68%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 97% 96%, hsla(38, 60%, 74%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 0.1) 0px, transparent 50%);
+  }
+}
+
+/* From Uiverse.io by TusharKachhawa */
+@layer components {
+  .animated-summarize-button {
+    border: none;
+    width: 13em;
+    height: 3.5em;
+    border-radius: 3em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: hsl(var(--muted));
+    cursor: pointer;
+    transition: all 450ms ease-in-out;
+  }
+
+
+
+  .animated-summarize-button .sparkle {
+    fill: hsl(var(--muted-foreground));
+    transition: all 800ms ease;
+  }
+
+  .animated-summarize-button .text {
+    font-weight: 600;
+    color: hsl(var(--muted-foreground));
+    font-size: medium;
+  }
+
+  .animated-summarize-button:hover {
+    background: linear-gradient(0deg, hsl(var(--primary) / 0.8), hsl(var(--primary)));
+    box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.4),
+      inset 0px -4px 0px 0px rgba(0, 0, 0, 0.2),
+      0px 0px 0px 4px rgba(255, 255, 255, 0.2),
+      0px 0px 180px 0px hsl(var(--primary) / 0.5);
+    transform: translateY(-2px);
+  }
+
+  .animated-summarize-button:hover .text {
+    color: hsl(var(--primary-foreground));
+  }
+
+  .animated-summarize-button:hover .sparkle {
+    fill: hsl(var(--primary-foreground));
+    transform: scale(1.2);
+  }
+
+  .animated-summarize-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: translateY(0);
+    box-shadow: none;
+    background: hsl(var(--muted));
+  }
+
+
+}
+
+@layer components {
+
+  /* From Uiverse.io by Allyhere */
+  .btn-donate {
+    --clr-font-main: hsla(0 0% 20% / 100);
+    --btn-bg-1: hsl(var(--primary) / 0.8);
+    --btn-bg-2: hsl(var(--primary) / 1);
+    --btn-bg-color: hsla(360 100% 100% / 1);
+    --radii: 0.5em;
+    cursor: pointer;
+    padding: 0.7em 1.2em;
+    min-width: 120px;
+    min-height: 40px;
+    font-size: var(--size, 1rem);
+    font-family: inherit;
+    font-weight: 500;
+    transition: 0.8s;
+    background-size: 280% auto;
+    background-image: linear-gradient(325deg,
+        var(--btn-bg-2) 0%,
+        var(--btn-bg-1) 55%,
+        var(--btn-bg-2) 90%);
+    border: none;
+    border-radius: var(--radii);
+    color: var(--btn-bg-color);
+    box-shadow:
+      0px 0px 20px rgba(71, 184, 255, 0.5),
+      0px 5px 5px -1px rgba(58, 125, 233, 0.25),
+      inset 4px 4px 8px rgba(175, 230, 255, 0.5),
+      inset -4px -4px 8px rgba(19, 95, 216, 0.35);
+  }
+
+  .btn-donate:hover {
+    background-position: right top;
+  }
+
+  .btn-donate:is(:focus, :focus-visible, :active) {
+    outline: none;
+    box-shadow:
+      0 0 0 3px var(--btn-bg-color),
+      0 0 0 6px var(--btn-bg-2);
+  }
+
+  .btn-donate-sm {
+    padding: 0.5em 1em;
+    min-height: 36px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-donate {
+    transition: linear;
+  }
+}
+
+@layer components {
+  .btn-logout {
+    --clr-font-main: hsla(0 0% 20% / 100);
+    --btn-bg-1: hsl(var(--destructive) / 0.8);
+    --btn-bg-2: hsl(var(--destructive) / 1);
+    --btn-bg-color: hsla(360 100% 100% / 1);
+    --radii: 0.5em;
+    cursor: pointer;
+    padding: 0.7em 1.2em;
+    min-width: 120px;
+    min-height: 40px;
+    font-size: var(--size, 1rem);
+    font-family: inherit;
+    font-weight: 500;
+    transition: 0.8s;
+    background-size: 280% auto;
+    background-image: linear-gradient(325deg, var(--btn-bg-2) 0%, var(--btn-bg-1) 55%, var(--btn-bg-2) 90%);
+    border: none;
+    border-radius: var(--radii);
+    color: var(--btn-bg-color);
+    box-shadow: 0px 0px 20px hsl(var(--destructive) / 0.5), 0px 5px 5px -1px hsl(var(--destructive) / 0.25), inset 4px 4px 8px hsl(var(--destructive) / 0.5), inset -4px -4px 8px hsl(var(--destructive) / 0.35);
+  }
+
+  .btn-logout:hover {
+    background-position: right top;
+  }
+
+  .btn-logout:is(:focus, :focus-visible, :active) {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--btn-bg-color), 0 0 0 6px var(--btn-bg-2);
+  }
+}
+
+
+@layer components {
+  .reflection-button {
+    position: relative;
+    padding: 12px 24px;
+    border-radius: 0.5rem;
+    border: 1px solid hsl(var(--primary));
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 2px;
+    background: transparent;
+    color: hsl(var(--primary));
+    overflow: hidden;
+    box-shadow: 0 0 0 0 transparent;
+    transition: all 0.2s ease-in;
+  }
+
+  .dark .reflection-button {
+    color: hsl(var(--primary));
+  }
+
+  .reflection-button:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 0 30px 5px hsla(var(--primary) / 0.5);
+    transition: all 0.2s ease-out;
+  }
+
+  .reflection-button:hover::before {
+    animation: sh02 0.5s 0s linear;
+  }
+
+  .dark .reflection-button:hover::before {
+    animation: none;
+  }
+
+  .reflection-button::before {
+    content: '';
+    display: block;
+    width: 0px;
+    height: 86%;
+    position: absolute;
+    top: 7%;
+    left: 0%;
+    opacity: 0;
+    background: #fff;
+    box-shadow: 0 0 60px 40px #fff;
+    transform: skewX(-20deg);
+  }
+
+  @keyframes sh02 {
+    from {
+      opacity: 0;
+      left: 0%;
+    }
+
+    50% {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+      left: 100%;
+    }
+  }
+
+  .reflection-button:active {
+    box-shadow: 0 0 0 0 transparent;
+    transition: box-shadow 0.2s ease-in;
+  }
+}
+
+@layer components {
+  .loader {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+  }
+
+  .loader div {
+    width: 8%;
+    height: 24%;
+    background: rgb(128, 128, 128);
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    opacity: 0;
+    border-radius: 50px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+    animation: fade458 1s linear infinite;
+  }
+
+  @keyframes fade458 {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0.25;
+    }
+  }
+
+  .loader .bar1 {
+    transform: rotate(0deg) translate(0, -130%);
+    animation-delay: 0s;
+  }
+
+  .loader .bar2 {
+    transform: rotate(30deg) translate(0, -130%);
+    animation-delay: -1.1s;
+  }
+
+  .loader .bar3 {
+    transform: rotate(60deg) translate(0, -130%);
+    animation-delay: -1s;
+  }
+
+  .loader .bar4 {
+    transform: rotate(90deg) translate(0, -130%);
+    animation-delay: -0.9s;
+  }
+
+  .loader .bar5 {
+    transform: rotate(120deg) translate(0, -130%);
+    animation-delay: -0.8s;
+  }
+
+  .loader .bar6 {
+    transform: rotate(150deg) translate(0, -130%);
+    animation-delay: -0.7s;
+  }
+
+  .loader .bar7 {
+    transform: rotate(180deg) translate(0, -130%);
+    animation-delay: -0.6s;
+  }
+
+  .loader .bar8 {
+    transform: rotate(210deg) translate(0, -130%);
+    animation-delay: -0.5s;
+  }
+
+  .loader .bar9 {
+    transform: rotate(240deg) translate(0, -130%);
+    animation-delay: -0.4s;
+  }
+
+  .loader .bar10 {
+    transform: rotate(270deg) translate(0, -130%);
+    animation-delay: -0.3s;
+  }
+
+  .loader .bar11 {
+    transform: rotate(300deg) translate(0, -130%);
+    animation-delay: -0.2s;
+  }
+
+  .loader .bar12 {
+    transform: rotate(330deg) translate(0, -130%);
+    animation-delay: -0.1s;
+  }
+}
+
+
+
+
+
+
+@layer components {
+  .custom-discover-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background-color: #006aff;
+    border: 5px solid #c0dfff;
+    color: white;
+    gap: 8px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    /* Ensure no underline for Link */
+  }
+
+  .custom-discover-button .text {
+    font-size: 1.2em;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .custom-discover-button .svg {
+    padding-top: 4px;
+    height: 100%;
+    width: fit-content;
+  }
+
+  .custom-discover-button .svg svg {
+    width: 35px;
+    height: 20px;
+  }
+
+  .custom-discover-button:hover {
+    border: 5px solid #b1d8ff;
+    background-color: #1b7aff;
+  }
+
+  .custom-discover-button:active {
+    border: 5px solid #c0dfff;
+  }
+
+  .custom-discover-button:hover .svg svg {
+    animation: jello-vertical 0.9s both;
+    transform-origin: left;
+  }
+
+  @keyframes jello-vertical {
+    0% {
+      transform: scale3d(1, 1, 1);
+    }
+
+    30% {
+      transform: scale3d(0.75, 1.25, 1);
+    }
+
+    40% {
+      transform: scale3d(1.25, 0.75, 1);
+    }
+
+    50% {
+      transform: scale3d(0.85, 1.15, 1);
+    }
+
+    65% {
+      transform: scale3d(1.05, 0.95, 1);
+    }
+
+    75% {
+      transform: scale3d(0.95, 1.05, 1);
+    }
+
+    100% {
+      transform: scale3d(1, 1, 1);
+    }
+  }
+}
