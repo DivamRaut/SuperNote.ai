@@ -38,16 +38,16 @@
         "class-variance-authority": "^0.7.0",
         "clsx": "^2.0.0",
         "date-fns": "^2.30.0",
-        "firebase": "^10.0.0",
-        "framer-motion": "^10.16.4",
+        "firebase": "^10.12.0",
+        "framer-motion": "^11.0.0",
         "genkit": "^1.25.0",
         "lucide-react": "^0.292.0",
-        "next": "^16.0.7",
+        "next": "^14.2.3",
         "next-themes": "^0.2.1",
         "postcss": "^8.4.31",
-        "react": "^19.2.1",
+        "react": "^18.3.1",
         "react-day-picker": "^8.10.0",
-        "react-dom": "^19.2.1",
+        "react-dom": "^18.3.1",
         "react-hook-form": "^7.45.0",
         "tailwind-merge": "^2.0.0",
         "tailwindcss": "^3.3.0",
@@ -56,7 +56,8 @@
         "zod": "^3.22.4"
     },
     "devDependencies": {
-        "@types/node": "24.10.1",
-        "@types/react": "19.2.7"
+        "@types/node": "^20.0.0",
+        "@types/react": "^18.0.0",
+        "dotenv": "^16.4.5"
     }
 }
